@@ -7,7 +7,6 @@
  * gitignored) and hands them to Rollup as inputs, so crawlers get static,
  * translated HTML and Vite bundles the scripts and styles as usual.
  */
-import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -66,11 +65,16 @@ const MACHINE = [
   ['bg', 'bg', 'Български'],
 ] as const
 
+/**
+ * `updated` is the sitemap's lastmod. Move it by hand, only when a reader would
+ * notice the change on that page: a new fact, a corrected step, a section added
+ * or removed. A deploy, a restyle or a new label in a shared menu doesn't count.
+ */
 export const PAGES = [
-  { id: 'home', path: '' },
-  { id: 'sample', path: 'sample/' },
-  { id: 'gallery', path: 'gallery/' },
-  { id: 'privacy', path: 'privacy/' },
+  { id: 'home', path: '', updated: '2026-10-12' },
+  { id: 'sample', path: 'sample/', updated: '2026-10-11' },
+  { id: 'gallery', path: 'gallery/', updated: '2026-10-11' },
+  { id: 'privacy', path: 'privacy/', updated: '2026-10-12' },
   { id: 'capture', path: 'capture/', noindex: true },
   // Cloudflare serves the nearest 404.html, with status 404, for an unknown address.
   { id: 'notfound', path: '', file: '404.html', noindex: true },
@@ -401,26 +405,14 @@ function render(locale: Locale, page: Page): string {
   )
 }
 
-/** The last commit that touched the site, so lastmod only moves when a page can have. */
-function lastModified() {
-  try {
-    return execFileSync('git', ['log', '-1', '--format=%cs', '--', root], {
-      encoding: 'utf8',
-    }).trim()
-  } catch {
-    return new Date().toISOString().slice(0, 10)
-  }
-}
-
 /** Every indexable page in every language, each listing all of its languages. */
-function sitemap() {
-  const lastmod = lastModified()
-  const urls = PAGES.filter((page) => !('noindex' in page)).flatMap((page) =>
+export function sitemap() {
+  const urls = PAGES.filter((page) => 'updated' in page).flatMap((page) =>
     LOCALES.map((locale) =>
       [
         '  <url>',
         `    <loc>${SITE}${pathOf(locale, page)}</loc>`,
-        `    <lastmod>${lastmod}</lastmod>`,
+        `    <lastmod>${page.updated}</lastmod>`,
         ...LOCALES.map(
           (l) =>
             `    <xhtml:link rel="alternate" hreflang="${l.lang}" href="${SITE}${pathOf(l, page)}" />`,

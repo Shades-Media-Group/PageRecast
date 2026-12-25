@@ -433,5 +433,11 @@
     "analyticsText": "匿名统计访问量，了解哪些内容有用。本站目前未使用。",
     "marketing": "营销",
     "marketingText": "广告与活动效果衡量。本站目前未使用。"
+  },
+  "notfound": {
+    "title": "找不到页面 | PageRecast",
+    "heading": "找不到页面。",
+    "lead": "链接可能已过期，或页面已移动。请从首页开始，或给我们写信。",
+    "home": "返回首页"
   }
 }

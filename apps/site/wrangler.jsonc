@@ -12,7 +12,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     // Only the API reaches the Worker's code; every other path is a static file.
     "run_worker_first": ["/api/*"],

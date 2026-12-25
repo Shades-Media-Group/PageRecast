@@ -157,6 +157,14 @@ for (const file of pages) {
   checkJsonLd(where, html, path)
 }
 
+// Unknown addresses: a 404 page per language, kept out of search results.
+for (const [code, lang] of Object.entries(LANGS)) {
+  const file = join(dist, code === 'en' ? '' : code, '404.html')
+  const html = existsSync(file) ? readFileSync(file, 'utf8') : ''
+  if (attr(tags(html, 'html')[0] ?? '', 'lang') !== lang || !/noindex/.test(html))
+    fail(relative(dist, file), 'missing, in the wrong language or indexable')
+}
+
 // Crawler and model files.
 const read = (name) => (existsSync(join(dist, name)) ? readFileSync(join(dist, name), 'utf8') : '')
 const robots = read('robots.txt')

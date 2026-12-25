@@ -435,5 +435,11 @@
     "analyticsText": "Vizite numărate anonim, ca să aflăm ce ajută. Nefolosit pe acest site în prezent.",
     "marketing": "Marketing",
     "marketingText": "Reclame și măsurarea campaniilor. Nefolosit pe acest site în prezent."
+  },
+  "notfound": {
+    "title": "Pagina nu a fost găsită | PageRecast",
+    "heading": "Pagina nu a fost găsită.",
+    "lead": "Linkul poate fi vechi sau pagina s-a mutat. Începe de pe pagina principală sau scrie-ne.",
+    "home": "Înapoi acasă"
   }
 }

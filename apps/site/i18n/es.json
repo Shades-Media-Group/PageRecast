@@ -434,5 +434,11 @@
     "analyticsText": "Recuento anónimo de visitas, para saber qué ayuda. No se usa en este sitio hoy.",
     "marketing": "Marketing",
     "marketingText": "Publicidad y medición de campañas. No se usa en este sitio hoy."
+  },
+  "notfound": {
+    "title": "Página no encontrada | PageRecast",
+    "heading": "Página no encontrada.",
+    "lead": "Puede que el enlace sea antiguo o que la página se haya movido. Empieza en la página principal o escríbenos.",
+    "home": "Volver al inicio"
   }
 }

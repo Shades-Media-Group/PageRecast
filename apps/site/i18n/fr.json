@@ -434,5 +434,11 @@
     "analyticsText": "Visites comptées de façon anonyme, pour savoir ce qui aide. Non utilisé sur ce site aujourd’hui.",
     "marketing": "Marketing",
     "marketingText": "Publicité et mesure des campagnes. Non utilisé sur ce site aujourd’hui."
+  },
+  "notfound": {
+    "title": "Page introuvable | PageRecast",
+    "heading": "Page introuvable.",
+    "lead": "Le lien est peut-être ancien, ou la page a changé d’adresse. Repartez de l’accueil ou écrivez-nous.",
+    "home": "Retour à l’accueil"
   }
 }

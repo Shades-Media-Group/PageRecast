@@ -434,5 +434,11 @@
     "analyticsText": "Anonymous visit counts, to learn what helps. Not in use on this site today.",
     "marketing": "Marketing",
     "marketingText": "Ads and campaign measurement. Not in use on this site today."
+  },
+  "notfound": {
+    "title": "Page not found | PageRecast",
+    "heading": "Page not found.",
+    "lead": "The link may be old, or the page has moved. Start from the homepage, or write to us.",
+    "home": "Back home"
   }
 }

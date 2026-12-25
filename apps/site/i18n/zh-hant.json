@@ -434,5 +434,11 @@
     "analyticsText": "匿名統計造訪次數，了解哪些內容有幫助。本網站目前未使用。",
     "marketing": "行銷",
     "marketingText": "廣告與活動成效衡量。本網站目前未使用。"
+  },
+  "notfound": {
+    "title": "找不到頁面 | PageRecast",
+    "heading": "找不到頁面。",
+    "lead": "連結可能已過期，或頁面已移動。請從首頁開始，或寫信給我們。",
+    "home": "回到首頁"
   }
 }

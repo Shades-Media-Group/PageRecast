@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{@lang}}" data-theme-default="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {{@head}}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="nav-logo" href="{{@base}}" aria-label="{{nav.homeLabel}}" data-logo></a>
+      <nav aria-label="{{nav.label}}">
+        <a href="{{@base}}">{{nav.home}}</a>
+        <a data-link="docs">{{nav.guides}}</a>
+        <a data-link="repo">GitHub</a>
+      </nav>
+      {{@langs}}
+      <a class="nav-cta" href="{{@base}}#install">{{nav.cta}}</a>
+    </header>
+
+    <main class="legal">
+      <h1>{{notfound.heading}}</h1>
+      <p>{{notfound.lead}}</p>
+      <p>
+        <a href="{{@base}}">{{notfound.home}}</a> ·
+        <a href="mailto:support@shades.md">support@shades.md</a>
+      </p>
+    </main>
+
+    <footer class="footer footer--slim">
+      <div class="footer-extra">{{@langlist}} {{@preferred}}</div>
+      <div class="footer-base">
+        <p>{{footer.credit}}</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

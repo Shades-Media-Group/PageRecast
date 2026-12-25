@@ -434,5 +434,11 @@
     "analyticsText": "Neyin işe yaradığını görmek için anonim ziyaret sayımı. Şu an bu sitede kullanılmıyor.",
     "marketing": "Pazarlama",
     "marketingText": "Reklam ve kampanya ölçümü. Şu an bu sitede kullanılmıyor."
+  },
+  "notfound": {
+    "title": "Sayfa bulunamadı | PageRecast",
+    "heading": "Sayfa bulunamadı.",
+    "lead": "Bağlantı eski olabilir ya da sayfa taşınmış olabilir. Ana sayfadan başlayın ya da bize yazın.",
+    "home": "Ana sayfaya dön"
   }
 }

@@ -434,5 +434,11 @@
     "analyticsText": "Visite contate in forma anonima, per capire cosa aiuta. Oggi non in uso su questo sito.",
     "marketing": "Marketing",
     "marketingText": "Pubblicità e misurazione delle campagne. Oggi non in uso su questo sito."
+  },
+  "notfound": {
+    "title": "Pagina non trovata | PageRecast",
+    "heading": "Pagina non trovata.",
+    "lead": "Il link potrebbe essere vecchio o la pagina si è spostata. Riparti dalla home o scrivici.",
+    "home": "Torna alla home"
   }
 }

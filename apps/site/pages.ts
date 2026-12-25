@@ -72,8 +72,11 @@ export const PAGES = [
   { id: 'gallery', path: 'gallery/' },
   { id: 'privacy', path: 'privacy/' },
   { id: 'capture', path: 'capture/', noindex: true },
+  // Cloudflare serves the nearest 404.html, with status 404, for an unknown address.
+  { id: 'notfound', path: '', file: '404.html', noindex: true },
 ] as const
 type Page = (typeof PAGES)[number]
+const fileOf = (page: Page) => ('file' in page ? page.file : 'index.html')
 
 type Dict = { [key: string]: string | Dict }
 
@@ -197,6 +200,7 @@ function structuredData(locale: Locale, page: Page, t: (key: string) => string, 
       gallery: 'gallery.heading',
       privacy: 'privacy.heading',
       capture: 'capture.heading',
+      notfound: 'notfound.heading',
     }
     const breadcrumb = {
       '@type': 'BreadcrumbList',
@@ -273,6 +277,13 @@ function structuredData(locale: Locale, page: Page, t: (key: string) => string, 
 
 /** Title, description, canonical, every language's address, social cards and JSON-LD. */
 function head(locale: Locale, page: Page, t: (key: string) => string, dict: Dict) {
+  if (page.id === 'notfound')
+    return [
+      '<script vite-ignore src="/preferences-boot.js"></script>',
+      `<title>${html(t('notfound.title'))}</title>`,
+      '<meta name="robots" content="noindex, follow" />',
+      '<meta name="color-scheme" content="light dark" />',
+    ].join('\n    ')
   const url = `${SITE}${pathOf(locale, page)}`
   const title = html(t(`${page.id}.title`))
   const description = html(t(`${page.id}.description`))
@@ -323,7 +334,7 @@ function head(locale: Locale, page: Page, t: (key: string) => string, dict: Dict
 function render(locale: Locale, page: Page): string {
   const dict = dictionary(locale.code)
   const base = pathOf(locale, PAGES[0])
-  const template = readFileSync(join(root, 'templates', page.path, 'index.html'), 'utf8')
+  const template = readFileSync(join(root, 'templates', page.path, fileOf(page)), 'utf8')
   const t = (key: string) => lookup(dict, key, locale.code)
   const runtime = (dict[page.id] as Dict).runtime
   const specials: Record<string, () => string> = {
@@ -454,7 +465,7 @@ function generate(): Record<string, string> {
   const inputs: Record<string, string> = {}
   for (const locale of LOCALES) {
     for (const page of PAGES) {
-      const file = join(root, pathOf(locale, page), 'index.html')
+      const file = join(root, pathOf(locale, page), fileOf(page))
       mkdirSync(dirname(file), { recursive: true })
       writeFileSync(file, render(locale, page))
       inputs[`${page.id}-${locale.code}`] = file
